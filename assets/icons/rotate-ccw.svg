@@ -1,0 +1,7 @@
+<!-- © 2026 NEGEN SYSTEMS. All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true">
+  <g transform="translate(12 12) skewX(-10) translate(-12 -12)">
+    <path d="M5.5 7.25L8.75 4H15.25L20 8.75V15.25L15.25 20H8.75L4 15.25V13.5"/>
+    <path d="M4.5 3V8H9.5" stroke="var(--negen-accent, currentColor)"/>
+  </g>
+</svg>

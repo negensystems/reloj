@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Reloj
+GenericName=Timer
+Comment=Clock with a countdown timer and a stopwatch
+Exec=reloj show
+Icon=reloj
+Terminal=false
+Categories=Utility;Clock;
+Keywords=timer;stopwatch;clock;alarm;countdown;

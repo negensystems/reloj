@@ -1,0 +1,191 @@
+/* Override in ~/.config/reloj/style.css. */
+
+window.reloj-window {
+  background: transparent;
+}
+
+.reloj {
+  --reloj-fg: #c7d0ff;
+  --reloj-muted: #767ca0;
+  --reloj-accent: #7f87df;
+  --reloj-border: #4a4f8a;
+  --reloj-bg: #08080a;
+  --reloj-alert: #ff3030;
+
+  margin: 12px;
+  padding: 10px 14px 12px;
+  min-width: 196px;
+  color: var(--reloj-fg);
+  background: alpha(var(--reloj-bg), 0.72);
+  border: 1px solid alpha(var(--reloj-border), 0.55);
+  border-radius: 8px;
+  box-shadow:
+    0 0 12px alpha(var(--reloj-border), 0.25),
+    inset 0 0 6px alpha(var(--reloj-border), 0.08);
+  font-family: "CaskaydiaMono Nerd Font", monospace;
+  font-size: 11px;
+  -gtk-icon-palette: accent var(--reloj-accent);
+}
+
+.reloj.dragging {
+  border-color: alpha(var(--reloj-accent), 0.9);
+}
+
+.reloj .time {
+  font-size: 30px;
+  font-weight: 300;
+  text-shadow: 0 0 8px alpha(var(--reloj-accent), 0.55);
+}
+
+.reloj .date {
+  color: var(--reloj-muted);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.reloj .mini {
+  margin-top: 6px;
+  color: var(--reloj-accent);
+  font-weight: bold;
+}
+
+.reloj .mini.paused {
+  color: var(--reloj-muted);
+}
+
+.reloj .panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid alpha(var(--reloj-border), 0.35);
+}
+
+.reloj button {
+  min-height: 24px;
+  min-width: 0;
+  padding: 0 6px;
+  color: var(--reloj-fg);
+  background: alpha(var(--reloj-border), 0.12);
+  border: 1px solid alpha(var(--reloj-border), 0.45);
+  border-radius: 5px;
+  box-shadow: none;
+  outline: none;
+  font-weight: bold;
+}
+
+.reloj button:hover {
+  background: alpha(var(--reloj-accent), 0.12);
+  border-color: alpha(var(--reloj-accent), 0.7);
+}
+
+.reloj button:active {
+  background: alpha(var(--reloj-accent), 0.24);
+}
+
+.reloj button.primary {
+  background: alpha(var(--reloj-accent), 0.18);
+  border-color: alpha(var(--reloj-accent), 0.6);
+}
+
+.reloj .tabs button {
+  color: var(--reloj-muted);
+  background: none;
+  border-color: transparent;
+}
+
+.reloj .tabs button:hover {
+  color: var(--reloj-fg);
+}
+
+.reloj .tabs button:checked {
+  color: var(--reloj-fg);
+  background: alpha(var(--reloj-accent), 0.08);
+  border-color: alpha(var(--reloj-accent), 0.35);
+}
+
+.reloj .tabs button.square {
+  min-width: 24px;
+  padding: 0;
+}
+
+.reloj .big {
+  margin: 10px 0 8px;
+  font-size: 26px;
+  font-weight: 300;
+  text-shadow: 0 0 8px alpha(var(--reloj-accent), 0.45);
+}
+
+.reloj .big.paused {
+  color: var(--reloj-muted);
+  text-shadow: none;
+}
+
+.reloj progressbar.bar {
+  margin-bottom: 10px;
+}
+
+.reloj progressbar.bar trough {
+  min-height: 3px;
+  background: alpha(var(--reloj-border), 0.3);
+  border: none;
+  border-radius: 2px;
+}
+
+.reloj progressbar.bar progress {
+  min-height: 3px;
+  min-width: 0;
+  margin: 0;
+  background: var(--reloj-accent);
+  border: none;
+  border-radius: 2px;
+  box-shadow: 0 0 6px alpha(var(--reloj-accent), 0.6);
+}
+
+.reloj .timer-only {
+  margin-top: 8px;
+}
+
+.reloj entry.duration {
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--reloj-fg);
+  caret-color: var(--reloj-accent);
+  background: alpha(var(--reloj-bg), 0.5);
+  border: 1px solid alpha(var(--reloj-border), 0.45);
+  border-radius: 5px;
+  box-shadow: none;
+  outline: none;
+}
+
+.reloj entry.duration:focus-within {
+  border-color: alpha(var(--reloj-accent), 0.8);
+}
+
+.reloj entry.duration.error {
+  border-color: var(--reloj-alert);
+}
+
+.reloj entry.duration text placeholder {
+  color: var(--reloj-muted);
+}
+
+.reloj.ringing {
+  animation: reloj-ring 1s ease-in-out infinite;
+}
+
+.reloj.ringing .big,
+.reloj.ringing .mini {
+  color: var(--reloj-alert);
+  text-shadow: 0 0 8px alpha(var(--reloj-alert), 0.6);
+}
+
+@keyframes reloj-ring {
+  0%,
+  100% {
+    border-color: alpha(var(--reloj-alert), 0.95);
+    box-shadow: 0 0 16px alpha(var(--reloj-alert), 0.55);
+  }
+  50% {
+    border-color: alpha(var(--reloj-alert), 0.3);
+    box-shadow: 0 0 4px alpha(var(--reloj-alert), 0.2);
+  }
+}

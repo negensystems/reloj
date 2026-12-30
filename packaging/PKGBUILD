@@ -1,0 +1,50 @@
+# Maintainer: Takumi Yamada <139031361+takumiymd@users.noreply.github.com>
+# For a new release: set pkgver, then run updpkgsums.
+
+pkgname=reloj
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Floating clock with a countdown timer and a stopwatch for Wayland"
+arch=(x86_64)
+url="https://github.com/negensystems/reloj"
+license=(MIT)
+depends=(glib2 glibc graphene gtk4 gtk4-layer-shell hicolor-icon-theme libgcc)
+makedepends=(cargo)
+optdepends=(
+  'libnotify: notification when a timer finishes'
+  'pipewire: alarm sound (pw-play)'
+  'libpulse: alarm sound (paplay), when pw-play is missing'
+  'sound-theme-freedesktop: the default alarm sound'
+  'ttf-cascadia-mono-nerd: the default typeface'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/reloj "$pkgdir/usr/bin/reloj"
+  install -Dm644 reloj.desktop "$pkgdir/usr/share/applications/reloj.desktop"
+  install -Dm644 assets/reloj.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/reloj.svg"
+  install -Dm644 config.example.toml "$pkgdir/usr/share/doc/$pkgname/config.example.toml"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

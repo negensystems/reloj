@@ -1,0 +1,13 @@
+# The defaults. Copy to ~/.config/reloj/config.toml, then restart Reloj.
+
+hour24 = true
+seconds = true
+date = "%a %d %b"        # strftime-style codes; "" hides the date
+
+corner = "top-right"     # top-left, top-right, bottom-left, bottom-right
+layer = "top"            # "overlay" also draws over fullscreen windows
+monitor = ""             # connector name such as "eDP-1"; "" follows focus
+
+presets = [5, 10, 25, 45]  # minutes, up to six
+sound = "/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga"  # "" for silence
+notify = true
