@@ -18,7 +18,8 @@ pkgbase = reloj
 	optdepends = libpulse: alarm sound (paplay), when pw-play is missing
 	optdepends = sound-theme-freedesktop: the default alarm sound
 	optdepends = ttf-cascadia-mono-nerd: the default typeface
+	options = !debug
 	source = reloj-0.1.0.tar.gz::https://github.com/negensystems/reloj/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = SKIP
+	sha256sums = 684bd5e803d7fee26b19535094cb93d156991f557110edae45150f9b330c6482
 
 pkgname = reloj
